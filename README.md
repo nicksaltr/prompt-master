@@ -1,6 +1,10 @@
 # Prompt Master
 
-One-click prompt rewriting for Claude Code. A row of buttons sits just above the prompt box: type a rough prompt, press **✨ Prompt Master**, and your draft is rewritten in place. Nothing is sent until you review it and press Enter.
+Prompt rewriting in two places: a one-click button in Claude Code, and `pm:` commands in regular Claude chat.
+
+## In Claude Code: the button
+
+ A row of buttons sits just above the prompt box: type a rough prompt, press **✨ Prompt Master**, and your draft is rewritten in place. Nothing is sent until you review it and press Enter.
 
 ## Features
 
@@ -21,6 +25,23 @@ Drafts over 40,000 characters are refused rather than cut off. Typing in the box
 
 Each rewrite or critique is one extra Sonnet call, billed to your session like any other request.
 
+## In Claude chat: `pm:` commands
+
+Chat has no way for a plugin to add buttons, so there you type a short command before your rough prompt:
+
+| Type | Get |
+| --- | --- |
+| `pm: <rough prompt>` | The rewrite, then Claude's answer to it |
+| `pm only: <rough prompt>` | Just the rewrite, in a copy-ready block |
+| `pm marketing: …` (or `email`, `research`, `code`, `study`) | The rewrite follows that preset's checklist; combine as `pm only marketing:` |
+| `pm critique: <rough prompt>` | A score out of 10 and the one fix to make first |
+| `pm pick: <rough prompt>` | The rewrite plus a model recommendation |
+| `pm why` · `pm again` · `pm undo` · `pm help` | Explain, redo, answer the original, list commands |
+
+The chat version warns you when a draft contains something that looks like a credential (and never repeats it), flags instructions hidden in pasted text, and says when anything was dropped. Unlike the button, it cannot strip secrets before sending: by the time Claude reads the message, it has been sent.
+
+To add it to Claude chat, save the plugin to your claude.ai account (see Install).
+
 ## Install
 
 At the prompt of a Claude Code terminal session:
@@ -39,11 +60,13 @@ claude plugin install prompt-master --marketplace nicksaltr/prompt-master
 
 In the desktop app: click + next to the prompt box, then Plugins, Add marketplace with `nicksaltr/prompt-master`, then Add plugin.
 
+For Claude chat: open a `prompt-master.plugin` file of this repository in a Claude chat and press **Save plugin**, then **Continue**, to keep it with your claude.ai account.
+
 Already installed? Update with `claude plugin marketplace update prompt-master`, then `claude plugin update prompt-master@prompt-master`.
 
 ## Notes
 
-- Works in Claude Code (terminal, desktop, VS Code, mobile), not in regular claude.ai chats.
+- The button works in Claude Code (terminal, desktop, VS Code, mobile); chat gets the `pm:` commands.
 - Another plugin named `prompt-master` exists in the plugin directory; if both are installed, the one installed on the machine takes precedence.
 
 MIT licensed.
