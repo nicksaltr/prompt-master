@@ -1,6 +1,6 @@
 {
   "name": "prompt-master",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "One-click prompt rewriting in Claude Code: presets, clarifying questions, secret redaction, critique, why-it-changed and a model pick",
   "author": { "name": "nicksaltr" },
   "license": "MIT",

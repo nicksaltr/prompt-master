@@ -14,7 +14,10 @@ One-click prompt rewriting for Claude Code. A row of buttons sits just above the
 | **Again** | A fresh rewrite of the original draft. |
 | **Why?** | Up to 3 notes on what changed and why it helps. |
 | **Model** | Recommends a Claude model and effort level for the rewritten task, with a faster and a more careful option. |
-| Secret redaction | API keys and tokens (Anthropic, OpenAI, AWS, GitHub, Slack, Google, Meta), card numbers, Aadhaar, PAN and `password=` style values are replaced with `[REDACTED]` locally, before the draft is sent to the model. Pattern-based: it will not catch everything. |
+| Secret redaction | Before anything is sent to the model, keys and tokens (Anthropic, OpenAI, Stripe, Razorpay, AWS, GitHub, Slack, Google, Meta, HubSpot, JWT, Bearer, private keys), checksum-valid card and Aadhaar numbers, a PAN next to the word "PAN", and labelled passwords are replaced with `[REDACTED]` on your machine. Ad, campaign and account IDs and amounts are left alone. Pattern-based: it will not catch everything. |
+| Safety warnings | Shown without a click: if the rewrite adds a link, an email address, a download-and-run or delete command, or a "send the conversation" instruction, or if the model ignored an instruction hidden in pasted text or dropped anything from your draft. Also counts the `[placeholders]` left to fill. |
+
+Drafts over 40,000 characters are refused rather than cut off. Typing in the box or sending a prompt while a rewrite runs means the rewrite is discarded, never written over your text.
 
 Each rewrite or critique is one extra Sonnet call, billed to your session like any other request.
 
